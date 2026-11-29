@@ -63,3 +63,24 @@ def test_get_task(client):
 def test_get_missing_task_returns_404(client):
     resp = client.get("/tasks/999")
     assert resp.status_code == 404
+
+
+def test_latest_task_empty_returns_404(client):
+    resp = client.get("/tasks/latest")
+    assert resp.status_code == 404
+    assert resp.json() == {"detail": "No tasks"}
+
+
+def test_latest_task_returns_last_created(client):
+    client.post("/tasks", json={"id": 9, "title": "First"})
+    second = client.post("/tasks", json={"id": 4, "title": "Second"})
+    resp = client.get("/tasks/latest")
+    assert resp.status_code == 200
+    assert resp.json() == second.json()
+
+
+def test_get_task_by_id_unaffected_by_latest_route(client):
+    created = client.post("/tasks", json={"id": 5, "title": "By id"})
+    resp = client.get("/tasks/5")
+    assert resp.status_code == 200
+    assert resp.json() == created.json()
