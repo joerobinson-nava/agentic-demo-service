@@ -20,6 +20,12 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+@app.get("/version")
+def version() -> dict[str, str]:
+    """Return the application version."""
+    return {"version": app.version}
+
+
 @app.get("/tasks", response_model=list[Task])
 def list_tasks() -> list[Task]:
     """Return all tasks."""

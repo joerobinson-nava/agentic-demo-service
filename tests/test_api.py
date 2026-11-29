@@ -30,6 +30,12 @@ def test_health(client):
     assert resp.json() == {"status": "ok"}
 
 
+def test_version(client):
+    resp = client.get("/version")
+    assert resp.status_code == 200
+    assert resp.json() == {"version": app.version}
+
+
 def test_list_tasks_empty(client):
     resp = client.get("/tasks")
     assert resp.status_code == 200
