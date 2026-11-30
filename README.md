@@ -33,6 +33,8 @@ pytest -q
 bandit -r app
 ```
 
+Before opening a pull request, please run the test suite with `pytest -q` and make sure all tests pass.
+
 ## Demo seams
 
 This repository is seeded with two deliberate gaps that the agentic platform
