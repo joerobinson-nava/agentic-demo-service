@@ -14,6 +14,8 @@ has genuine context to retrieve and a green baseline to verify against.
 | `POST` | `/tasks` | Create a task |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
 
+The service reports its version at the `GET /version` endpoint.
+
 ## Run locally
 
 ```bash
