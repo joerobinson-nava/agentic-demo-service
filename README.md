@@ -5,6 +5,8 @@ SDLC platform demonstration. It is intentionally simple but real: it has routes,
 models, an in-memory store, a test suite, and a Jenkins pipeline, so the platform
 has genuine context to retrieve and a green baseline to verify against.
 
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
 ## Endpoints
 
 | Method | Path | Description |
