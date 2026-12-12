@@ -12,7 +12,7 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
-| `GET` | `/tasks/summary` | Counts of tasks per status, plus `total` |
+| `GET` | `/tasks/summary` | Count of stored tasks per status, plus total |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
 
 ## Run locally

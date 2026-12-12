@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.models import TASK_STATUSES
+from app.models import Status
 from app.store import store
 
 
@@ -66,13 +66,17 @@ def test_get_missing_task_returns_404(client):
     assert resp.status_code == 404
 
 
-def test_summary_empty_store(client):
+def _empty_summary():
+    return {**{status.value: 0 for status in Status}, "total": 0}
+
+
+def test_task_summary_empty_store(client):
     resp = client.get("/tasks/summary")
     assert resp.status_code == 200
-    assert resp.json() == {s: 0 for s in TASK_STATUSES} | {"total": 0}
+    assert resp.json() == _empty_summary()
 
 
-def test_summary_counts_multiple_statuses(client):
+def test_task_summary_counts_by_status(client):
     for task_id, status in [(1, "todo"), (2, "todo"), (3, "done")]:
         resp = client.post(
             "/tasks", json={"id": task_id, "title": f"t{task_id}", "status": status}
@@ -81,21 +85,12 @@ def test_summary_counts_multiple_statuses(client):
 
     resp = client.get("/tasks/summary")
     assert resp.status_code == 200
-    body = resp.json()
-    assert set(body) == set(TASK_STATUSES) | {"total"}
-    assert body["todo"] == 2
-    assert body["done"] == 1
-    assert body["in_progress"] == 0
-    assert body["total"] == 3
+    assert resp.json() == {**_empty_summary(), "todo": 2, "done": 1, "total": 3}
 
 
-def test_summary_route_resolves_before_task_id(client):
-    client.post("/tasks", json={"id": 7, "title": "Seven", "status": "done"})
-
+def test_task_summary_route_not_parsed_as_task_id(client):
     resp = client.get("/tasks/summary")
     assert resp.status_code == 200
-    assert resp.json()["total"] == 1
-    assert "id" not in resp.json()
-
-    assert client.get("/tasks/7").json()["title"] == "Seven"
-    assert client.get("/tasks/999").status_code == 404
+    body = resp.json()
+    assert "id" not in body
+    assert set(body) == {status.value for status in Status} | {"total"}

@@ -13,9 +13,6 @@ class Status(StrEnum):
     done = "done"
 
 
-TASK_STATUSES: tuple[str, ...] = tuple(s.value for s in Status)
-
-
 class TaskCreate(BaseModel):
     """Payload accepted when creating a task."""
 

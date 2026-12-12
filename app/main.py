@@ -8,7 +8,7 @@ Demo seams for the agentic platform:
 
 from fastapi import FastAPI, HTTPException
 
-from app.models import TASK_STATUSES, Task, TaskCreate
+from app.models import Status, Task, TaskCreate
 from app.store import store
 
 app = FastAPI(title="Agentic Demo Service", version="0.1.0")
@@ -32,12 +32,12 @@ def create_task(data: TaskCreate) -> Task:
     return store.add(data)
 
 
-# Must stay before `/tasks/{task_id}` so "summary" is not parsed as a task id.
+# Must stay above `/tasks/{task_id}` so "summary" is not parsed as a task id.
 @app.get("/tasks/summary", response_model=dict[str, int])
 def task_summary() -> dict[str, int]:
     """Return the number of tasks per status, plus the total."""
-    counts = dict.fromkeys(TASK_STATUSES, 0)
     tasks = store.list()
+    counts = {status.value: 0 for status in Status}
     for task in tasks:
         counts[task.status.value] += 1
     counts["total"] = len(tasks)
