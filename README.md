@@ -45,4 +45,4 @@ covered by an existing test.
   `POST /tasks` raises `DuplicateTaskError` on a repeated id, which is not handled
   and currently surfaces as HTTP 500.
 
-Please report security vulnerabilities privately by opening a GitHub security advisory on this repository (Security tab → "Report a vulnerability") rather than filing a public issue.
+Please report security issues privately by opening a GitHub security advisory on this repository (Security tab → "Report a vulnerability") rather than filing a public issue.
