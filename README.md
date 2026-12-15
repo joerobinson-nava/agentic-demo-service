@@ -33,7 +33,7 @@ pytest -q
 bandit -r app
 ```
 
-Before opening a pull request, please run the test suite with `pytest -q` and make sure all tests pass.
+Before opening a pull request, please run the test suite with `pytest` and make sure all tests pass.
 
 ## Demo seams
 
