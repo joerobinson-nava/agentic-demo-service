@@ -32,6 +32,12 @@ def create_task(data: TaskCreate) -> Task:
     return store.add(data)
 
 
+@app.get("/tasks/titles-by-length", response_model=list[str])
+def list_titles_by_length() -> list[str]:
+    """Return task titles from shortest to longest; ties keep creation order."""
+    return sorted((task.title for task in store.list()), key=len)
+
+
 @app.get("/tasks/{task_id}", response_model=Task)
 def get_task(task_id: int) -> Task:
     """Return a single task by id."""
