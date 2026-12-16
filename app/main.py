@@ -26,6 +26,12 @@ def list_tasks() -> list[Task]:
     return store.list()
 
 
+@app.get("/tasks/titles", response_model=list[str])
+def list_task_titles() -> list[str]:
+    """Return every task title in creation order."""
+    return [task.title for task in store.list()]
+
+
 @app.post("/tasks", response_model=Task, status_code=201)
 def create_task(data: TaskCreate) -> Task:
     """Create a task."""

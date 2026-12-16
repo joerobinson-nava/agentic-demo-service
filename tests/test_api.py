@@ -63,3 +63,21 @@ def test_get_task(client):
 def test_get_missing_task_returns_404(client):
     resp = client.get("/tasks/999")
     assert resp.status_code == 404
+
+
+def test_list_task_titles_empty(client):
+    resp = client.get("/tasks/titles")
+    assert resp.status_code == 200
+    assert resp.json() == []
+
+
+def test_list_task_titles_in_creation_order(client):
+    for task_id, title in [(3, "b-first"), (1, "a-second"), (2, "c-third")]:
+        resp = client.post("/tasks", json={"id": task_id, "title": title})
+        assert resp.status_code == 201
+
+    resp = client.get("/tasks/titles")
+    assert resp.status_code == 200
+    titles = resp.json()
+    assert titles == ["b-first", "a-second", "c-third"]
+    assert all(isinstance(title, str) for title in titles)
