@@ -12,7 +12,27 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
+| `POST` | `/tasks/notify` | Post the task count to the webhook at `NOTIFY_URL` |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+
+### Notification webhook
+
+`POST /tasks/notify` sends `{"count": <number of tasks>}` to `NOTIFY_URL` and returns
+`{"sent": true}`. It returns 503 if `NOTIFY_URL` is unset and 502 if the webhook call fails.
+
+| Variable | Description |
+|---|---|
+| `NOTIFY_URL` | Webhook URL (required) |
+| `NOTIFY_CA_BUNDLE` | Optional path to a PEM file with the receiver's certificate or CA |
+
+TLS verification is always on. If the receiver uses a self-signed certificate, export
+it as PEM and point `NOTIFY_CA_BUNDLE` at it, for example:
+
+```bash
+openssl s_client -connect hooks.internal:443 -servername hooks.internal </dev/null \
+  | openssl x509 > /etc/ssl/notify-ca.pem
+export NOTIFY_CA_BUNDLE=/etc/ssl/notify-ca.pem
+```
 
 ## Run locally
 
