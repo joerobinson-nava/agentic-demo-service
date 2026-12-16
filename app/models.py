@@ -2,7 +2,7 @@
 
 from enum import StrEnum
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class Status(StrEnum):
@@ -27,3 +27,16 @@ class Task(BaseModel):
     id: int
     title: str
     status: Status
+
+
+class TaskExportRequest(BaseModel):
+    """Payload for exporting tasks; `path` is relative to the export directory."""
+
+    path: str = Field(min_length=1, max_length=255)
+
+
+class TaskExportResult(BaseModel):
+    """Outcome of a task export."""
+
+    path: str
+    count: int

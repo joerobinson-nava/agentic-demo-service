@@ -12,7 +12,13 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
+| `POST` | `/tasks/export` | Export all tasks as JSON to a file |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+
+`POST /tasks/export` takes `{"path": "<file>"}` and returns `{"path": ..., "count": ...}`.
+For safety, `path` must be a relative file name inside the export directory
+(`TASK_EXPORT_DIR`, default `./exports`). Absolute paths, `..` segments, symlink
+escapes, directories, and missing subdirectories are rejected with HTTP 400.
 
 ## Run locally
 
