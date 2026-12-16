@@ -32,6 +32,12 @@ def create_task(data: TaskCreate) -> Task:
     return store.add(data)
 
 
+@app.get("/tasks/titles-desc", response_model=list[str])
+def list_task_titles_desc() -> list[str]:
+    """Return every task title, newest first."""
+    return [task.title for task in reversed(store.list())]
+
+
 @app.get("/tasks/{task_id}", response_model=Task)
 def get_task(task_id: int) -> Task:
     """Return a single task by id."""
