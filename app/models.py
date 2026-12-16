@@ -27,3 +27,9 @@ class Task(BaseModel):
     id: int
     title: str
     status: Status
+
+
+class TaskCount(BaseModel):
+    """Number of tasks in the store."""
+
+    count: int

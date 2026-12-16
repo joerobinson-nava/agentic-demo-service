@@ -8,7 +8,7 @@ Demo seams for the agentic platform:
 
 from fastapi import FastAPI, HTTPException
 
-from app.models import Task, TaskCreate
+from app.models import Task, TaskCount, TaskCreate
 from app.store import store
 
 app = FastAPI(title="Agentic Demo Service", version="0.1.0")
@@ -30,6 +30,12 @@ def list_tasks() -> list[Task]:
 def create_task(data: TaskCreate) -> Task:
     """Create a task."""
     return store.add(data)
+
+
+@app.get("/tasks/count", response_model=TaskCount)
+def count_tasks() -> TaskCount:
+    """Return the number of tasks."""
+    return TaskCount(count=len(store.list()))
 
 
 @app.get("/tasks/{task_id}", response_model=Task)
