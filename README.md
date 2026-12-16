@@ -12,7 +12,17 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
+| `POST` | `/tasks/notify` | Post the task count to the webhook at `NOTIFY_URL` |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+
+### Notify configuration
+
+- `NOTIFY_URL` — webhook that receives `{"count": <count>}`. Without it the
+  endpoint returns 503.
+- `NOTIFY_CA_BUNDLE` — optional path to a PEM file used to verify the webhook's
+  TLS certificate. Set it when the webhook uses a self-signed certificate;
+  TLS verification is never disabled. To export the certificate:
+  `openssl s_client -connect HOST:PORT -showcerts </dev/null | openssl x509 -outform PEM > webhook-ca.pem`
 
 ## Run locally
 
