@@ -13,6 +13,17 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+| `POST` | `/tasks/import` | Import tasks from a URL (`{"url": "..."}`) |
+
+### Task import and `TASK_IMPORT_ALLOWED_HOSTS`
+
+`POST /tasks/import` makes the service fetch a client-supplied URL, so it is
+**denied by default**. Set `TASK_IMPORT_ALLOWED_HOSTS` to a comma-separated list
+of exact hostnames (for example `tasks.example.com`) to enable it. Only `https`
+URLs on those hosts are fetched; IP literals, userinfo, and redirects are
+rejected. If the variable is unset or empty, every import returns 400. The
+import is atomic: if any item is invalid or duplicates an existing id, nothing
+is added.
 
 ## Run locally
 

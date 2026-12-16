@@ -27,3 +27,15 @@ class Task(BaseModel):
     id: int
     title: str
     status: Status
+
+
+class TaskImportRequest(BaseModel):
+    """Payload accepted when importing tasks from a URL."""
+
+    url: str
+
+
+class TaskImportResult(BaseModel):
+    """Result of a task import."""
+
+    imported: int
