@@ -12,7 +12,15 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
+| `POST` | `/tasks/notify` | Post `{"count": <task count>}` to the webhook at `NOTIFY_URL` |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+
+### Webhook configuration
+
+- `NOTIFY_URL` (required for `POST /tasks/notify`): webhook URL. Unset returns 503.
+- `NOTIFY_CA_BUNDLE` (optional): path to a PEM file with the receiver's self-signed
+  certificate or its CA. TLS verification is always on; if unset, the system CA
+  store is used. Failures talking to the webhook return 502.
 
 ## Run locally
 
