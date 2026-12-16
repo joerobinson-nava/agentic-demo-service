@@ -13,6 +13,11 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+| `GET` | `/admin/stats` | Task count; requires `X-Admin-Key` header |
+
+`/admin/stats` compares the `X-Admin-Key` header with the `ADMIN_API_KEY`
+environment variable. Set it from your secret manager or deployment environment
+to enable the endpoint; when it is unset or empty, every request gets `401`.
 
 ## Run locally
 
