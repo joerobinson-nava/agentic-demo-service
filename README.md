@@ -12,7 +12,18 @@ has genuine context to retrieve and a green baseline to verify against.
 | `GET` | `/health` | Liveness probe |
 | `GET` | `/tasks` | List all tasks |
 | `POST` | `/tasks` | Create a task |
+| `POST` | `/tasks/notify` | Post the task count to the webhook at `NOTIFY_URL` |
 | `GET` | `/tasks/{task_id}` | Get a task by id |
+
+## Notify webhook configuration
+
+| Variable | Required | Description |
+|---|---|---|
+| `NOTIFY_URL` | yes | Webhook URL that receives `{"count": <task count>}` |
+| `NOTIFY_CA_BUNDLE` | no | Path to a PEM file with the webhook's self-signed certificate or CA |
+
+TLS verification stays on. If the webhook uses a self-signed certificate, supply
+it through `NOTIFY_CA_BUNDLE` instead of disabling verification.
 
 ## Run locally
 
