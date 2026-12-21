@@ -32,6 +32,15 @@ def create_task(data: TaskCreate) -> Task:
     return store.add(data)
 
 
+@app.get("/tasks/first", response_model=Task)
+def get_first_task() -> Task:
+    """Return the earliest created task."""
+    tasks = store.list()
+    if not tasks:
+        raise HTTPException(status_code=404, detail="No tasks found")
+    return tasks[0]
+
+
 @app.get("/tasks/{task_id}", response_model=Task)
 def get_task(task_id: int) -> Task:
     """Return a single task by id."""
