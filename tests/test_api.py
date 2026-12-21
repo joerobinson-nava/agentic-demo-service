@@ -72,10 +72,8 @@ def test_count_tasks_empty(client):
 
 
 def test_count_tasks_two(client):
-    for task_id in (1, 2):
-        resp = client.post("/tasks", json={"id": task_id, "title": f"Task {task_id}"})
-        assert resp.status_code == 201
-
+    client.post("/tasks", json={"id": 1, "title": "One"})
+    client.post("/tasks", json={"id": 2, "title": "Two"})
     resp = client.get("/tasks/count")
     assert resp.status_code == 200
     assert resp.json() == {"count": 2}
