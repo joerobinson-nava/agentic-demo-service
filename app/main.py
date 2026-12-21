@@ -26,16 +26,16 @@ def list_tasks() -> list[Task]:
     return store.list()
 
 
-@app.post("/tasks", response_model=Task, status_code=201)
-def create_task(data: TaskCreate) -> Task:
-    """Create a task."""
-    return store.add(data)
-
-
 @app.get("/tasks/count")
 def count_tasks() -> dict[str, int]:
     """Return the number of tasks."""
     return {"count": len(store.list())}
+
+
+@app.post("/tasks", response_model=Task, status_code=201)
+def create_task(data: TaskCreate) -> Task:
+    """Create a task."""
+    return store.add(data)
 
 
 @app.get("/tasks/{task_id}", response_model=Task)
