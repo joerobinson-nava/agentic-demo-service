@@ -65,17 +65,16 @@ def test_get_missing_task_returns_404(client):
     assert resp.status_code == 404
 
 
-def test_count_tasks_empty(client):
+def test_count_zero_tasks(client):
     resp = client.get("/tasks/count")
     assert resp.status_code == 200
     assert resp.json() == {"count": 0}
 
 
-def test_count_tasks_two(client):
+def test_count_two_tasks(client):
     for task_id in (1, 2):
         resp = client.post("/tasks", json={"id": task_id, "title": f"Task {task_id}"})
         assert resp.status_code == 201
-
     resp = client.get("/tasks/count")
     assert resp.status_code == 200
     assert resp.json() == {"count": 2}
