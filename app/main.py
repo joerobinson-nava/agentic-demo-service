@@ -21,7 +21,7 @@ def health() -> dict[str, str]:
 
 
 @app.get("/version")
-def version() -> dict[str, str]:
+def get_version() -> dict[str, str]:
     """Return the application version."""
     return {"version": app.version}
 
