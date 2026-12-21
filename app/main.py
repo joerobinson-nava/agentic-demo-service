@@ -32,6 +32,12 @@ def create_task(data: TaskCreate) -> Task:
     return store.add(data)
 
 
+@app.get("/tasks/count")
+def count_tasks() -> dict[str, int]:
+    """Return the number of tasks."""
+    return {"count": len(store.list())}
+
+
 @app.get("/tasks/{task_id}", response_model=Task)
 def get_task(task_id: int) -> Task:
     """Return a single task by id."""
