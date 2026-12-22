@@ -16,7 +16,7 @@ app = FastAPI(title="Agentic Demo Service", version="0.1.0")
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    """Liveness probe."""
+    """Report service liveness."""
     return {"status": "ok"}
 
 
